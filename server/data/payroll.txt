@@ -1,0 +1,16 @@
+DOOR HR PAYROLL
+
+The Payroll Management module is used to manage
+employee salary information.
+
+Payroll features include:
+
+- Salary structure
+- Allowances
+- Deductions
+- Monthly payroll
+- Payslip generation
+- Payroll reports
+
+Actual salary information must be retrieved from
+authorized company records.

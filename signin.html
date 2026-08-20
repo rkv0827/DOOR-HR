@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DOOR HR - Sign In</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            color: white;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at 20% 20%, #263b73, transparent 35%),
+                radial-gradient(circle at 80% 80%, #4a1d5f, transparent 35%),
+                #080b18;
+        }
+
+
+        /* ANIMATED BACKGROUND */
+
+        body::before,
+        body::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+            height: 300px;
+
+            border-radius: 50%;
+
+            border: 2px solid rgba(255,255,255,0.08);
+
+            animation:
+                float 8s infinite ease-in-out;
+        }
+
+
+        body::before {
+            top: -100px;
+            left: -100px;
+        }
+
+
+        body::after {
+            bottom: -100px;
+            right: -100px;
+
+            animation-delay: 2s;
+        }
+
+
+        @keyframes float {
+
+            0% {
+                transform:
+                    translate(0, 0)
+                    scale(1);
+            }
+
+            50% {
+                transform:
+                    translate(40px, 30px)
+                    scale(1.2);
+            }
+
+            100% {
+                transform:
+                    translate(0, 0)
+                    scale(1);
+            }
+
+        }
+
+
+        /* FORM BOX */
+
+        .form-box {
+
+            width: 420px;
+
+            padding: 45px 40px;
+
+            background:
+                rgba(255,255,255,0.08);
+
+            border:
+                1px solid rgba(255,255,255,0.2);
+
+            border-radius: 25px;
+
+            backdrop-filter: blur(15px);
+
+            box-shadow:
+                0 0 30px rgba(0,0,0,0.5);
+
+            text-align: center;
+
+            position: relative;
+
+            z-index: 2;
+
+            animation:
+                appear 0.8s ease;
+        }
+
+
+        @keyframes appear {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(40px)
+                    scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+
+        }
+
+
+        /* LOGO */
+
+        .logo {
+
+            font-size: 55px;
+
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 5px;
+
+            animation:
+                glow 2s infinite alternate;
+        }
+
+
+        .logo span {
+            color: #00e5ff;
+        }
+
+
+        @keyframes glow {
+
+            from {
+                text-shadow:
+                    0 0 5px
+                    rgba(0,229,255,0.3);
+            }
+
+            to {
+                text-shadow:
+                    0 0 10px #00e5ff,
+                    0 0 25px
+                    rgba(0,229,255,0.6);
+            }
+
+        }
+
+
+        /* ROLE TEXT */
+
+        .role-text {
+
+            color: #bfc5d9;
+
+            font-size: 14px;
+
+            margin-bottom: 30px;
+        }
+
+
+        h2 {
+
+            margin-bottom: 25px;
+
+            font-size: 24px;
+        }
+
+
+        /* INPUT BOX */
+
+        .input-box {
+
+            margin-bottom: 18px;
+        }
+
+
+        /* INPUT */
+
+        input {
+
+            width: 100%;
+
+            height: 52px;
+
+            padding: 0 18px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.2);
+
+            border-radius: 12px;
+
+            outline: none;
+
+            background:
+                rgba(255,255,255,0.1);
+
+            color: white;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+
+        input::placeholder {
+
+            color: #aeb5ca;
+        }
+
+
+        input:focus {
+
+            border-color: #00e5ff;
+
+            box-shadow:
+                0 0 10px
+                rgba(0,229,255,0.3);
+        }
+
+
+        /* LOCKED ROLE */
+
+        .locked-role {
+
+            width: 100%;
+
+            height: 52px;
+
+            margin-bottom: 18px;
+
+            padding: 0 18px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.2);
+
+            border-radius: 12px;
+
+            background:
+                rgba(255,255,255,0.1);
+
+            color: white;
+
+            font-size: 15px;
+
+            text-align: left;
+        }
+
+
+        .lock-icon {
+
+            font-size: 18px;
+
+            opacity: 0.8;
+        }
+
+
+        /* SIGN IN BUTTON */
+
+        .signin-btn {
+
+            width: 100%;
+
+            height: 52px;
+
+            margin-top: 10px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #00c6ff,
+                    #0072ff
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .signin-btn:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 10px 25px
+                rgba(0,229,255,0.3);
+        }
+
+
+        .signin-btn:active {
+
+            transform:
+                scale(0.96);
+        }
+
+
+        /* SIGN UP */
+
+        .signup-text {
+
+            margin-top: 25px;
+
+            color: #aeb5ca;
+
+            font-size: 14px;
+        }
+
+
+        .signup-text a {
+
+            color: #00e5ff;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+
+        .signup-text a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* MESSAGE */
+
+        .message {
+
+            margin-top: 15px;
+
+            font-size: 13px;
+
+            min-height: 18px;
+
+            color: #ff7b7b;
+        }
+
+
+        /* CHANGE ROLE */
+
+        .back {
+
+            margin-top: 15px;
+
+            display: block;
+
+            color: #8d94aa;
+
+            font-size: 12px;
+
+            text-decoration: none;
+        }
+
+
+        .back:hover {
+
+            color: #00e5ff;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 500px) {
+
+            .form-box {
+
+                width: 90%;
+
+                padding:
+                    35px 25px;
+            }
+
+
+            .logo {
+
+                font-size: 45px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="form-box">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            DO<span>OR</span>
+
+        </div>
+
+
+        <!-- ROLE TITLE -->
+
+        <div
+            class="role-text"
+            id="roleText">
+
+            Welcome
+
+        </div>
+
+
+        <h2>
+            Sign In
+        </h2>
+
+
+        <form
+            onsubmit="login(event)">
+
+
+            <!-- LOCKED ROLE -->
+
+            <div
+                class="locked-role">
+
+                <span id="loginRole">
+                    Loading...
+                </span>
+
+                <span class="lock-icon">
+                    🔒
+                </span>
+
+            </div>
+
+
+            <!-- USERNAME -->
+
+            <div class="input-box">
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Username"
+                    required>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="input-box">
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    required>
+
+            </div>
+
+
+            <!-- SIGN IN -->
+
+            <button
+                class="signin-btn"
+                type="submit">
+
+                Sign In
+
+            </button>
+
+
+        </form>
+
+
+        <!-- MESSAGE -->
+
+        <div
+            class="message"
+            id="message">
+
+        </div>
+
+
+        <!-- SIGN UP -->
+
+        <div class="signup-text">
+
+            Don't have an account?
+
+            <a href="signup.html">
+                Sign Up
+            </a>
+
+        </div>
+
+
+        <!-- CHANGE ROLE -->
+
+        <a
+            href="role.html"
+            class="back">
+
+            ← Change Role
+
+        </a>
+
+
+    </div>
+
+
+
+    <script>
+
+
+        /*
+        ==========================================
+        GET ROLE SELECTED FROM role.html
+        ==========================================
+        */
+
+        const selectedRole =
+            localStorage.getItem("userRole");
+
+
+        /*
+        If no role was selected,
+        return to role page.
+        */
+
+        if (!selectedRole) {
+
+            window.location.href =
+                "role.html";
+
+        }
+
+
+        /*
+        ==========================================
+        DISPLAY ROLE
+        ==========================================
+        */
+
+        const roleText =
+            document.getElementById(
+                "roleText"
+            );
+
+
+        const loginRole =
+            document.getElementById(
+                "loginRole"
+            );
+
+
+        if (selectedRole === "hr") {
+
+            roleText.innerText =
+                "HR Executive Login";
+
+            loginRole.innerText =
+                "HR Executive";
+
+        }
+
+        else if (
+            selectedRole === "employee"
+        ) {
+
+            roleText.innerText =
+                "Employee Login";
+
+            loginRole.innerText =
+                "Employee";
+
+        }
+
+        else {
+
+            /*
+            Invalid role
+            */
+
+            localStorage.removeItem(
+                "userRole"
+            );
+
+            window.location.href =
+                "role.html";
+        }
+
+
+
+        /*
+        ==========================================
+        LOGIN FUNCTION
+        ==========================================
+        */
+
+        function login(event) {
+
+            event.preventDefault();
+
+
+            /*
+            GET USERNAME
+            */
+
+            const username =
+                document.getElementById(
+                    "username"
+                ).value.trim();
+
+
+            /*
+            GET PASSWORD
+            */
+
+            const password =
+                document.getElementById(
+                    "password"
+                ).value;
+
+
+            /*
+            MESSAGE
+            */
+
+            const message =
+                document.getElementById(
+                    "message"
+                );
+
+
+            /*
+            GET SAVED ACCOUNT
+            */
+
+            const storedRole =
+                localStorage.getItem(
+                    "userRole"
+                );
+
+
+            const storedUsername =
+                localStorage.getItem(
+                    "username"
+                );
+
+
+            const storedPassword =
+                localStorage.getItem(
+                    "password"
+                );
+
+
+            /*
+            ==========================================
+            CHECK ROLE + USERNAME + PASSWORD
+            ==========================================
+            */
+
+            if (
+
+                selectedRole === storedRole &&
+
+                username === storedUsername &&
+
+                password === storedPassword
+
+            ) {
+
+
+                /*
+                LOGIN SUCCESS
+                */
+
+                localStorage.setItem(
+                    "loggedIn",
+                    "true"
+                );
+
+
+                /*
+                SAVE CURRENT ROLE
+                */
+
+                localStorage.setItem(
+                    "currentRole",
+                    selectedRole
+                );
+
+
+                /*
+                GO TO MAIN PAGE
+                */
+
+                window.location.href =
+                    "myown.html";
+
+            }
+
+            else {
+
+
+                /*
+                LOGIN FAILED
+                */
+
+                message.style.color =
+                    "#ff7b7b";
+
+                message.innerText =
+                    "Username or password is incorrect.";
+
+            }
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

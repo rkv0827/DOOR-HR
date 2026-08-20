@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DOOR HR - Sign Up</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            color: white;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at 20% 20%, #263b73, transparent 35%),
+                radial-gradient(circle at 80% 80%, #4a1d5f, transparent 35%),
+                #080b18;
+        }
+
+
+        /* FORM BOX */
+
+        .form-box {
+            width: 420px;
+
+            padding: 40px;
+
+            background: rgba(255,255,255,0.08);
+
+            border: 1px solid rgba(255,255,255,0.2);
+
+            border-radius: 25px;
+
+            backdrop-filter: blur(15px);
+
+            box-shadow:
+                0 0 30px rgba(0,0,0,0.5);
+
+            text-align: center;
+
+            animation: appear 0.8s ease;
+        }
+
+
+        @keyframes appear {
+
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+
+        /* LOGO */
+
+        .logo {
+            font-size: 50px;
+
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .logo span {
+            color: #00e5ff;
+        }
+
+
+        h2 {
+            margin-bottom: 25px;
+        }
+
+
+        /* INPUTS */
+
+        input,
+        select {
+
+            width: 100%;
+
+            height: 52px;
+
+            margin-bottom: 15px;
+
+            padding: 0 18px;
+
+            border-radius: 12px;
+
+            border: 1px solid rgba(255,255,255,0.2);
+
+            outline: none;
+
+            background: rgba(255,255,255,0.1);
+
+            color: white;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+
+        input::placeholder {
+            color: #aeb5ca;
+        }
+
+
+        input:focus,
+        select:focus {
+
+            border-color: #00e5ff;
+
+            box-shadow:
+                0 0 10px rgba(0,229,255,0.3);
+        }
+
+
+        /* ROLE DROPDOWN */
+
+        select {
+            cursor: pointer;
+
+            appearance: auto;
+        }
+
+
+        select option {
+            background: #151a30;
+
+            color: white;
+        }
+
+
+        /* BUTTON */
+
+        button {
+
+            width: 100%;
+
+            height: 52px;
+
+            margin-top: 10px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #00c6ff,
+                    #0072ff
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        button:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 25px rgba(0,229,255,0.3);
+        }
+
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+
+        /* MESSAGE */
+
+        .message {
+
+            margin-top: 15px;
+
+            font-size: 13px;
+
+            color: #00e5ff;
+
+            min-height: 18px;
+        }
+
+
+        /* LOGIN */
+
+        .login-text {
+
+            margin-top: 25px;
+
+            color: #aeb5ca;
+
+            font-size: 14px;
+        }
+
+
+        .login-text a {
+
+            color: #00e5ff;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+
+        .login-text a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 500px) {
+
+            .form-box {
+
+                width: 90%;
+
+                padding: 30px 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="form-box">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+            DO<span>OR</span>
+        </div>
+
+
+        <h2>Create Account</h2>
+
+
+        <form onsubmit="signup(event)">
+
+
+            <!-- ROLE -->
+
+            <select id="role" required>
+
+                <option value="">
+                    Select Your Role
+                </option>
+
+                <option value="employee">
+                    Employee
+                </option>
+
+                <option value="hr">
+                    HR Executive
+                </option>
+
+            </select>
+
+
+            <!-- USERNAME -->
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Create Username"
+                required>
+
+
+            <!-- PASSWORD -->
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Create Password"
+                required>
+
+
+            <!-- CONFIRM PASSWORD -->
+
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm Password"
+                required>
+
+
+            <!-- BUTTON -->
+
+            <button type="submit">
+                Create Account
+            </button>
+
+
+        </form>
+
+
+        <div
+            class="message"
+            id="message">
+        </div>
+
+
+        <div class="login-text">
+
+            Already have an account?
+
+            <a href="signin.html">
+                Sign In
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <script>
+
+
+        function signup(event) {
+
+            event.preventDefault();
+
+
+            // Get role
+
+            const role =
+                document.getElementById("role").value;
+
+
+            // Get username
+
+            const username =
+                document.getElementById("username").value.trim();
+
+
+            // Get password
+
+            const password =
+                document.getElementById("password").value;
+
+
+            // Get confirm password
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+
+            // Message
+
+            const message =
+                document.getElementById("message");
+
+
+            /* CHECK ROLE */
+
+            if (role === "") {
+
+                message.style.color = "#ff7b7b";
+
+                message.innerText =
+                    "Please select your role.";
+
+                return;
+            }
+
+
+            /* CHECK PASSWORD */
+
+            if (password !== confirmPassword) {
+
+                message.style.color = "#ff7b7b";
+
+                message.innerText =
+                    "Passwords do not match.";
+
+                return;
+            }
+
+
+            /* SAVE ROLE */
+
+            localStorage.setItem(
+                "userRole",
+                role
+            );
+
+
+            /* SAVE USERNAME */
+
+            localStorage.setItem(
+                "username",
+                username
+            );
+
+
+            /* SAVE PASSWORD */
+
+            localStorage.setItem(
+                "password",
+                password
+            );
+
+
+            /* SUCCESS MESSAGE */
+
+            message.style.color = "#00e5ff";
+
+            message.innerText =
+                "Account created successfully!";
+
+
+            /* GO TO SIGN IN */
+
+            setTimeout(function () {
+
+                window.location.href =
+                    "signin.html";
+
+            }, 1000);
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

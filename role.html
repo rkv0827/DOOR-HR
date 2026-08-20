@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DOOR HR - Select Role</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                radial-gradient(circle at 20% 20%, #263b73, transparent 35%),
+                radial-gradient(circle at 80% 80%, #4a1d5f, transparent 35%),
+                #080b18;
+
+            color: white;
+
+            overflow: hidden;
+        }
+
+
+        /* Animated background */
+
+        body::before,
+        body::after {
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+            height: 300px;
+
+            border-radius: 50%;
+
+            border: 2px solid rgba(255,255,255,0.08);
+
+            animation: float 8s infinite ease-in-out;
+        }
+
+        body::before {
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after {
+            bottom: -100px;
+            right: -100px;
+
+            animation-delay: 2s;
+        }
+
+
+        @keyframes float {
+
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(40px, 30px) scale(1.2);
+            }
+
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+        }
+
+
+        /* Main form box */
+
+        .form-box {
+
+            width: 420px;
+
+            padding: 45px 40px;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            border: 1px solid rgba(255,255,255,0.2);
+
+            border-radius: 25px;
+
+            backdrop-filter: blur(15px);
+
+            box-shadow:
+                0 0 30px rgba(0,0,0,0.5);
+
+            text-align: center;
+
+            position: relative;
+
+            z-index: 2;
+
+            animation: formAppear 1s ease forwards;
+
+        }
+
+
+        @keyframes formAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+
+        /* Logo */
+
+        .logo {
+
+            font-size: 55px;
+
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 5px;
+
+            animation: logoGlow 2s infinite alternate;
+
+        }
+
+
+        .logo span {
+            color: #00e5ff;
+        }
+
+
+        @keyframes logoGlow {
+
+            from {
+                text-shadow: 0 0 5px rgba(0,229,255,0.3);
+            }
+
+            to {
+                text-shadow:
+                    0 0 10px #00e5ff,
+                    0 0 25px rgba(0,229,255,0.6);
+            }
+
+        }
+
+
+        /* Subtitle */
+
+        .tagline {
+
+            font-size: 14px;
+
+            color: #bfc5d9;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        h2 {
+
+            font-size: 23px;
+
+            margin-bottom: 25px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        /* Role buttons */
+
+        .role-btn {
+
+            width: 100%;
+
+            height: 65px;
+
+            margin: 12px 0;
+
+            border: none;
+
+            border-radius: 15px;
+
+            background: rgba(255,255,255,0.12);
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            border: 1px solid rgba(255,255,255,0.15);
+
+            transition:
+                transform 0.3s ease,
+                background 0.3s ease,
+                box-shadow 0.3s ease;
+
+            animation: buttonAppear 0.8s ease forwards;
+
+            opacity: 0;
+
+        }
+
+
+        .role-btn:nth-child(1) {
+            animation-delay: 0.4s;
+        }
+
+        .role-btn:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+
+        @keyframes buttonAppear {
+
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+        }
+
+
+        /* Hover */
+
+        .role-btn:hover {
+
+            transform: translateY(-5px) scale(1.02);
+
+            background: rgba(0,229,255,0.18);
+
+            box-shadow:
+                0 10px 25px rgba(0,229,255,0.2);
+
+        }
+
+
+        /* Click effect */
+
+        .role-btn:active {
+
+            transform: scale(0.96);
+
+        }
+
+
+        .icon {
+
+            font-size: 25px;
+
+            margin-right: 10px;
+
+        }
+
+
+        .footer {
+
+            margin-top: 25px;
+
+            font-size: 12px;
+
+            color: #8d94aa;
+
+        }
+
+
+        /* Mobile */
+
+        @media (max-width: 500px) {
+
+            .form-box {
+
+                width: 90%;
+
+                padding: 35px 25px;
+
+            }
+
+            .logo {
+                font-size: 45px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="form-box">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+            DO<span>OR</span>
+        </div>
+
+
+        <div class="tagline">
+            Every Opportunity Starts Here!
+        </div>
+
+
+        <h2>Select Your Role</h2>
+
+
+        <!-- ROLE BUTTONS -->
+
+        <button
+            class="role-btn"
+            onclick="selectRole('employee')">
+
+            <span class="icon">🧑‍💼</span>
+            Employee
+
+        </button>
+
+
+        <button
+            class="role-btn"
+            onclick="selectRole('hr')">
+
+            <span class="icon">👨‍💼</span>
+            HR Executive
+
+        </button>
+
+
+        <div class="footer">
+            DOOR HR Management System
+        </div>
+
+
+    </div>
+
+
+    <script>
+
+        function selectRole(role) {
+
+            // Save selected role
+
+            localStorage.setItem("userRole", role);
+
+
+            // Small click animation
+
+            event.currentTarget.style.transform =
+                "scale(0.95)";
+
+
+            // Open modules page
+
+            setTimeout(function () {
+
+                window.location.href = "signin.html";
+
+            }, 250);
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

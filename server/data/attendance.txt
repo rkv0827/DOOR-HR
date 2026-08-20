@@ -1,0 +1,15 @@
+DOOR HR ATTENDANCE
+
+The Attendance module manages employee attendance.
+
+The system can maintain:
+
+- Check-in
+- Check-out
+- Working hours
+- Attendance history
+- Late attendance
+- Absence records
+
+Employees can view their attendance information
+through Employee Self Service.

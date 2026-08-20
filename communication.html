@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DOOR AI Assistant</title>
+
+    <link rel="stylesheet" href="myown.css">
+
+</head>
+
+
+<body>
+
+    <div class="ai-container">
+
+
+        <!-- ========================= -->
+        <!-- HEADER -->
+        <!-- ========================= -->
+
+        <div class="ai-header">
+
+            <div>
+
+                <h1>
+                    DO<span>OR</span> AI
+                </h1>
+
+                <p>
+                    AI Communication Assistant
+                </p>
+
+            </div>
+
+
+            <div class="status">
+
+                ● Online
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ========================= -->
+        <!-- CHAT AREA -->
+        <!-- ========================= -->
+
+        <div
+            class="chat-box"
+            id="chatBox"
+        >
+
+            <!-- Initial AI message -->
+
+            <div class="message ai-message">
+
+                <strong>DOOR AI</strong>
+
+                <p>
+                    Hello! 👋
+                    I'm your DOOR AI Assistant.
+                    How can I help you today?
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ========================= -->
+        <!-- INPUT AREA -->
+        <!-- ========================= -->
+
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Ask DOOR AI anything..."
+                autocomplete="off"
+            >
+
+
+            <button
+                id="sendButton"
+                onclick="sendMessage()"
+            >
+                ➤
+            </button>
+
+        </div>
+
+
+    </div>
+
+
+
+    <script>
+
+
+        // ========================================
+        // ENTER KEY
+        // ========================================
+
+        document
+            .getElementById("userInput")
+            .addEventListener("keydown", function(event) {
+
+                if (event.key === "Enter") {
+
+                    sendMessage();
+
+                }
+
+            });
+
+
+
+        // ========================================
+        // SEND MESSAGE
+        // ========================================
+
+        async function sendMessage() {
+
+
+            const input =
+                document.getElementById("userInput");
+
+
+            const chatBox =
+                document.getElementById("chatBox");
+
+
+            const sendButton =
+                document.getElementById("sendButton");
+
+
+            const message =
+                input.value.trim();
+
+
+            // Don't send empty message
+
+            if (message === "") {
+
+                return;
+
+            }
+
+
+
+            // ========================================
+            // SHOW USER MESSAGE
+            // ========================================
+
+            const userMessage =
+                document.createElement("div");
+
+
+            userMessage.className =
+                "message user-message";
+
+
+            userMessage.innerHTML = `
+
+                <strong>You</strong>
+
+                <p>${escapeHTML(message)}</p>
+
+            `;
+
+
+            chatBox.appendChild(userMessage);
+
+
+
+            // Clear input
+
+            input.value = "";
+
+
+            // Disable button
+
+            sendButton.disabled = true;
+
+
+            chatBox.scrollTop =
+                chatBox.scrollHeight;
+
+
+
+            // ========================================
+            // SHOW THINKING MESSAGE
+            // ========================================
+
+            const aiMessage =
+                document.createElement("div");
+
+
+            aiMessage.className =
+                "message ai-message";
+
+
+            aiMessage.innerHTML = `
+
+                <strong>DOOR AI</strong>
+
+                <p class="thinking">
+                    Thinking...
+                </p>
+
+            `;
+
+
+            chatBox.appendChild(aiMessage);
+
+
+            chatBox.scrollTop =
+                chatBox.scrollHeight;
+
+
+
+            try {
+
+
+                // ====================================
+                // SEND TO NODE.JS BACKEND
+                // ====================================
+
+                const response = await fetch(
+                    "http://localhost:3000/chat",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json"
+
+                        },
+
+                        body: JSON.stringify({
+
+                            message: message
+
+                        })
+
+                    }
+                );
+
+
+
+                // Convert response to JSON
+
+                const data =
+                    await response.json();
+
+
+
+                // Check server response
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.error ||
+                        "Server error"
+                    );
+
+                }
+
+
+
+                // ====================================
+                // DISPLAY GEMINI ANSWER
+                // ====================================
+
+                aiMessage.innerHTML = `
+
+                    <strong>DOOR AI</strong>
+
+                    <p>
+                        ${escapeHTML(data.reply)}
+                    </p>
+
+                `;
+
+
+            }
+
+
+            catch (error) {
+
+
+                console.error(
+                    "Chat Error:",
+                    error
+                );
+
+
+                // ====================================
+                // ERROR MESSAGE
+                // ====================================
+
+                aiMessage.innerHTML = `
+
+                    <strong>DOOR AI</strong>
+
+                    <p>
+
+                        ❌ Unable to connect to DOOR AI.
+
+                        <br><br>
+
+                        Make sure the Node.js server
+                        is running.
+
+                    </p>
+
+                `;
+
+            }
+
+
+            finally {
+
+                // Enable button again
+
+                sendButton.disabled = false;
+
+
+                input.focus();
+
+
+                chatBox.scrollTop =
+                    chatBox.scrollHeight;
+
+            }
+
+        }
+
+
+
+        // ========================================
+        // SECURITY FUNCTION
+        // ========================================
+        // Prevent HTML entered by user/AI from
+        // being interpreted as HTML.
+
+        function escapeHTML(text) {
+
+            const div =
+                document.createElement("div");
+
+
+            div.textContent = text;
+
+
+            return div.innerHTML;
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

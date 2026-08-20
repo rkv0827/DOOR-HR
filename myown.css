@@ -1,0 +1,914 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+
+    font-family: Arial, sans-serif;
+
+    color: white;
+
+    background-image: url("background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   LEFT SECTION
+   ========================= */
+
+.left-section {
+
+    width: 55%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    padding-left: 80px;
+
+    text-align: left;
+
+    animation: leftEnter 1.5s ease forwards;
+}
+
+
+/* DOOR LOGO */
+
+.left-section h1 {
+
+    font-size: 100px;
+
+    letter-spacing: 15px;
+
+    margin-bottom: 15px;
+
+    animation: logoAnimation 2s ease forwards;
+
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.4),
+        0 0 25px rgba(255, 126, 179, 0.5);
+}
+
+
+/* OR */
+
+.left-section h1 span {
+
+    color: #ff7eb3;
+
+    display: inline-block;
+
+    animation: colorPulse 2s infinite alternate;
+}
+
+
+/* TAGLINE */
+
+.left-section h5 {
+
+    font-size: 25px;
+
+    font-weight: normal;
+
+    letter-spacing: 2px;
+
+    color: #eeeeee;
+
+    opacity: 0;
+
+    animation: taglineEnter 1.5s ease 0.8s forwards;
+}
+
+
+/* =========================
+   RIGHT SECTION
+   ========================= */
+
+.right-section {
+
+    width: 45%;
+
+    height: 100vh;
+
+    padding: 50px 60px 50px 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    animation: rightEnter 1.5s ease forwards;
+}
+
+
+/* HR MODULES */
+
+.right-section h2 {
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+    font-size: 28px;
+
+    letter-spacing: 4px;
+
+    animation: titleGlow 2s infinite alternate;
+}
+
+
+/* =========================
+   MODULE BOX
+   ========================= */
+
+.module-box {
+
+    height: 600px;
+
+    padding: 15px;
+
+    overflow-y: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    border-radius: 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.4);
+
+}
+
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.module-box button {
+
+    width: 100%;
+
+    min-height: 65px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.13);
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    transform: translateX(50px);
+
+    animation: buttonEnter 0.8s ease forwards;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* BUTTON DELAYS */
+
+.module-box button:nth-child(1) {
+    animation-delay: 0.4s;
+}
+
+.module-box button:nth-child(2) {
+    animation-delay: 0.55s;
+}
+
+.module-box button:nth-child(3) {
+    animation-delay: 0.7s;
+}
+
+.module-box button:nth-child(4) {
+    animation-delay: 0.85s;
+}
+
+.module-box button:nth-child(5) {
+    animation-delay: 1s;
+}
+
+.module-box button:nth-child(6) {
+    animation-delay: 1.15s;
+}
+
+.module-box button:nth-child(7) {
+    animation-delay: 1.3s;
+}
+
+.module-box button:nth-child(8) {
+    animation-delay: 1.45s;
+}
+
+.module-box button:nth-child(9) {
+    animation-delay: 1.6s;
+}
+
+.module-box button:nth-child(10) {
+    animation-delay: 1.75s;
+}
+
+
+/* =========================
+   BUTTON HOVER
+   ========================= */
+
+.module-box button:hover {
+
+    transform: translateX(-8px) scale(1.02);
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff7eb3,
+            #4facfe
+        );
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.5);
+
+}
+
+
+/* =========================
+   SCROLLBAR
+   ========================= */
+
+.module-box::-webkit-scrollbar {
+
+    width: 8px;
+
+}
+
+.module-box::-webkit-scrollbar-track {
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border-radius: 10px;
+
+}
+
+.module-box::-webkit-scrollbar-thumb {
+
+    background:
+        linear-gradient(
+            #ff7eb3,
+            #4facfe
+        );
+
+    border-radius: 10px;
+
+}
+
+
+/* =========================
+   ANIMATIONS
+   ========================= */
+
+
+/* LEFT SIDE */
+
+@keyframes leftEnter {
+
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* LOGO */
+
+@keyframes logoAnimation {
+
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+        letter-spacing: 40px;
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+        letter-spacing: 15px;
+    }
+
+}
+
+
+/* TAGLINE */
+
+@keyframes taglineEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* RIGHT SIDE */
+
+@keyframes rightEnter {
+
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* BUTTON */
+
+@keyframes buttonEnter {
+
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* LOGO COLOR */
+
+@keyframes colorPulse {
+
+    from {
+        color: #ff7eb3;
+        text-shadow: 0 0 5px #ff7eb3;
+    }
+
+    to {
+        color: #ff4f9a;
+        text-shadow:
+            0 0 10px #ff7eb3,
+            0 0 25px #ff7eb3;
+    }
+
+}
+
+
+/* MODULE TITLE */
+
+@keyframes titleGlow {
+
+    from {
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    }
+
+    to {
+        text-shadow:
+            0 0 10px #ff7eb3,
+            0 0 20px #4facfe;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 800px) {
+
+    body {
+        overflow: auto;
+        flex-direction: column;
+    }
+
+    .left-section {
+
+        width: 100%;
+
+        min-height: 40vh;
+
+        padding: 30px;
+
+        align-items: center;
+
+        text-align: center;
+
+    }
+
+    .left-section h1 {
+
+        font-size: 60px;
+
+    }
+
+    .right-section {
+
+        width: 100%;
+
+        height: 60vh;
+
+        padding: 20px;
+
+    }
+
+    .module-box {
+
+        height: 45vh;
+
+    }
+
+}
+
+/* =========================
+   DOOR AI
+   ========================= */
+
+.ai-container {
+
+    width: 900px;
+
+    height: 90vh;
+
+    margin: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.5);
+
+    overflow: hidden;
+
+    animation: aiEnter 1s ease;
+}
+
+
+/* HEADER */
+
+.ai-header {
+
+    padding: 20px 30px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.15);
+}
+
+
+.ai-header h1 {
+
+    font-size: 30px;
+
+    letter-spacing: 5px;
+
+}
+
+
+.ai-header h1 span {
+
+    color: #ff7eb3;
+
+}
+
+
+.ai-header p {
+
+    color: #ccc;
+
+    margin-top: 5px;
+
+}
+
+
+.status {
+
+    color: #65ff8a;
+
+    font-size: 14px;
+
+}
+
+
+/* CHAT */
+
+.chat-box {
+
+    flex: 1;
+
+    padding: 25px;
+
+    overflow-y: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+
+/* MESSAGE */
+
+.message {
+
+    max-width: 75%;
+
+    padding: 15px 20px;
+
+    border-radius: 15px;
+
+    animation: messageEnter 0.4s ease;
+
+}
+
+
+.message strong {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+}
+
+
+.message p {
+
+    line-height: 1.5;
+
+}
+
+
+/* AI */
+
+.ai-message {
+
+    align-self: flex-start;
+
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    border-left:
+        4px solid #ff7eb3;
+
+}
+
+
+/* USER */
+
+.user-message {
+
+    align-self: flex-end;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff7eb3,
+            #4facfe
+        );
+
+}
+
+
+/* INPUT */
+
+.input-area {
+
+    display: flex;
+
+    padding: 20px;
+
+    gap: 10px;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.15);
+
+}
+
+
+.input-area input {
+
+    flex: 1;
+
+    height: 55px;
+
+    padding: 0 20px;
+
+    border: none;
+
+    outline: none;
+
+    border-radius: 15px;
+
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    color: white;
+
+    font-size: 16px;
+
+}
+
+
+.input-area input::placeholder {
+
+    color: #bbb;
+
+}
+
+
+.input-area button {
+
+    width: 60px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff7eb3,
+            #4facfe
+        );
+
+    color: white;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+
+.input-area button:hover {
+
+    transform: scale(1.08);
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.4);
+
+}
+
+
+/* ANIMATIONS */
+
+@keyframes aiEnter {
+
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+@keyframes messageEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================
+   MODULE PAGE
+   ========================= */
+
+.module-page {
+
+    min-height: 100vh;
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    background: rgba(0, 0, 0, 0.15);
+
+    animation: pageEnter 1.2s ease forwards;
+}
+
+
+/* DOOR */
+
+.module-page h1 {
+
+    font-size: 80px;
+
+    letter-spacing: 12px;
+
+    margin-bottom: 30px;
+
+    animation: moduleLogo 1.2s ease forwards;
+
+}
+
+
+/* OR */
+
+.module-page h1 span {
+
+    color: #ff7eb3;
+
+}
+
+
+/* MODULE NAME */
+
+.module-page p {
+
+    padding: 25px 60px;
+
+    border-radius: 15px;
+
+    font-size: 35px;
+
+    font-weight: bold;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.4);
+
+    animation: moduleName 1.5s ease forwards;
+
+}
+
+
+/* =========================
+   MODULE ANIMATIONS
+   ========================= */
+
+@keyframes pageEnter {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+@keyframes moduleLogo {
+
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+@keyframes moduleName {
+
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 950px) {
+
+    .ai-container {
+
+        width: 95%;
+
+        height: 90vh;
+
+    }
+
+}
+
+.input-area button:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}
+
+.thinking {
+
+    animation: thinking 1s infinite alternate;
+
+}
+
+@keyframes thinking {
+
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}

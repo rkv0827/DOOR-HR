@@ -1,0 +1,16 @@
+DOOR HR LEAVE INFORMATION
+
+The Leave Management module allows employees to
+submit leave requests.
+
+Employees can select the required leave type,
+start date and end date.
+
+Leave requests are submitted to the appropriate
+manager for approval.
+
+Employees can check the status of their leave
+requests through Employee Self Service.
+
+Company-specific leave limits should always be
+checked against the official HR policy.

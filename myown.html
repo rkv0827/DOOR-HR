@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DOOR HR</title>
+
+    <link rel="stylesheet" href="myown.css">
+
+</head>
+
+<body>
+
+    <!-- LEFT SIDE -->
+
+    <div class="left-section">
+
+        <h1>DO<span>OR</span></h1>
+
+        <h5>Every Opportunity Starts Here!</h5>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="right-section">
+
+        <h2 id="roleTitle">HR MODULES</h2>
+
+
+        <div class="module-box">
+
+
+            <!-- ========================= -->
+            <!-- HR EXECUTIVE MODULES -->
+            <!-- ========================= -->
+
+            <button class="hr-module"
+                onclick="location.href='recruitment.html'">
+
+                👥 Recruitment & Hiring
+
+            </button>
+
+
+            <button class="hr-module"
+                onclick="location.href='employees.html'">
+
+                🧑‍💼 Employee Management
+
+            </button>
+
+
+            <button class="hr-module"
+                onclick="location.href='payroll.html'">
+
+                💰 Payroll Management
+
+            </button>
+
+
+            <button class="hr-module"
+                onclick="location.href='performance.html'">
+
+                📊 Performance Management
+
+            </button>
+
+
+            <button class="hr-module"
+                onclick="location.href='training.html'">
+
+                🎓 Training & Development
+
+            </button>
+
+
+            <button class="hr-module"
+                onclick="location.href='analytics.html'">
+
+                📈 HR Analytics
+
+            </button>
+
+
+            <!-- ========================= -->
+            <!-- EMPLOYEE + HR -->
+            <!-- ========================= -->
+
+            <button
+                onclick="location.href='attendance.html'">
+
+                ⏰ Attendance & Leave
+
+            </button>
+
+
+            <button
+                onclick="location.href='helpdesk.html'">
+
+                🎫 HR Helpdesk
+
+            </button>
+
+
+            <button
+                onclick="location.href='communication.html'">
+
+                📢 Communication
+
+            </button>
+
+
+            <!-- ========================= -->
+            <!-- EMPLOYEE SELF SERVICE -->
+            <!-- ========================= -->
+
+            <button class="employee-module"
+                onclick="location.href='selfservice.html'">
+
+                🏠 Employee Self Service
+
+            </button>
+
+
+            <!-- BACK BUTTON -->
+
+            <button onclick="changeRole()">
+
+                🔄 Change Role
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // Get selected role
+
+        const role = localStorage.getItem("userRole");
+
+
+        // If role is not selected
+
+        if (!role) {
+
+            window.location.href = "role.html";
+
+        }
+
+
+        // Get all HR modules
+
+        const hrModules =
+            document.querySelectorAll(".hr-module");
+
+
+        // Get employee self service
+
+        const employeeModule =
+            document.querySelector(".employee-module");
+
+
+        // Get title
+
+        const roleTitle =
+            document.getElementById("roleTitle");
+
+
+        // =========================
+        // EMPLOYEE
+        // =========================
+
+        if (role === "employee") {
+
+            roleTitle.innerText =
+                "EMPLOYEE MODULES";
+
+
+            // Hide HR-only modules
+
+            hrModules.forEach(button => {
+
+                button.style.display = "none";
+
+            });
+
+        }
+
+
+        // =========================
+        // HR EXECUTIVE
+        // =========================
+
+        else if (role === "hr") {
+
+            roleTitle.innerText =
+                "HR EXECUTIVE MODULES";
+
+
+            // Show HR modules
+
+            hrModules.forEach(button => {
+
+                button.style.display = "block";
+
+            });
+
+
+            // Employee self service can also be visible
+
+            employeeModule.style.display = "block";
+
+        }
+
+
+        // =========================
+        // INVALID ROLE
+        // =========================
+
+        else {
+
+            localStorage.removeItem("userRole");
+
+            window.location.href = "role.html";
+
+        }
+
+
+        // =========================
+        // CHANGE ROLE
+        // =========================
+
+        function changeRole() {
+
+            localStorage.removeItem("userRole");
+
+            window.location.href = "role.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
